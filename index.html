@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone Kenya - PS & Movie Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #ff6b00;
+            --secondary: #0099cc;
+            --accent: #ff3366;
+            --accent2: #9c27b0;
+            --accent3: #4caf50;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --light: #f8f9fa;
+            --lighter: #ffffff;
+            --success: #28a745;
+            --text: #333333;
+            --text-light: #f8f9fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-theme {
+            --primary: #ff8c42;
+            --secondary: #33bbff;
+            --accent: #ff5c8d;
+            --accent2: #b550c7;
+            --accent3: #66bb6a;
+            --dark: #2d2d44;
+            --darker: #1a1a2e;
+            --light: #2d2d44;
+            --lighter: #3a3a56;
+            --success: #34ce57;
+            --text: #f0f0f0;
+            --text-light: #f8f9fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Gaming Fonts */
+        .gaming-font {
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .gaming-font-secondary {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--lighter);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        .theme-toggle i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .slogan {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-top: 5px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .cart-icon, .notification-icon, .search-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count, .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        /* Search Panel */
+        .search-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1100;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 100px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .search-panel.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-container {
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            background-color: white;
+            color: var(--dark);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .search-results {
+            background-color: white;
+            border-radius: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            position: relative;
+        }
+
+        .search-result-item {
+            display: flex;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-result-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .search-result-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .search-result-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .search-result-info .price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .close-search {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .close-search-results {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #777;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        /* Notification Panel */
+        .notification-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: var(--lighter);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            z-index: 1100;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .notification-panel.active {
+            right: 0;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-notification {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .notification-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notification-tab {
+            padding: 10px 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .notification-tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .notification-list {
+            margin-bottom: 20px;
+        }
+
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .notification-icon-small {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .notification-content h4 {
+            margin-bottom: 5px;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.85)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--accent2), var(--secondary));
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1s ease;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .btn:hover {
+            background-color: #e55a00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #0086b3;
+        }
+
+        .btn-accent {
+            background-color: var(--accent2);
+        }
+
+        .btn-accent:hover {
+            background-color: #8a24aa;
+        }
+
+        .btn-service {
+            background: linear-gradient(45deg, var(--accent2), var(--accent));
+            margin-top: 20px;
+            animation: pulse 2s infinite 1s;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 70px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--lighter);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            display: inline-block;
+            padding-bottom: 10px;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            background-color: var(--lighter);
+            border: 2px solid var(--secondary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: var(--lighter);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .add-to-cart {
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background-color: #2a2a4a;
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 70px 0;
+            transition: var(--transition);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Loyalty Program */
+        .loyalty {
+            padding: 70px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .loyalty-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .loyalty-card {
+            background: linear-gradient(135deg, var(--primary), var(--accent2));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .loyalty-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .loyalty-card .points {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .loyalty-benefits {
+            list-style: none;
+        }
+
+        .loyalty-benefits li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .loyalty-benefits i {
+            color: var(--accent3);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 70px 0;
+            background: linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 70px 0;
+            background-color: var(--lighter);
+            transition: var(--transition);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info h3, .contact-form h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: var(--lighter);
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.2);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: var(--lighter);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            z-index: 1100;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #ff3366;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkout-btn:hover {
+            background-color: #218838;
+        }
+
+        /* WhatsApp Animation */
+        .whatsapp-animation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s infinite, bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .whatsapp-animation:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-modal {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            padding: 20px;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .whatsapp-modal.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .whatsapp-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .whatsapp-modal-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .whatsapp-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .whatsapp-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .whatsapp-option:hover {
+            background-color: #f5f5f5;
+        }
+
+        .whatsapp-option i {
+            color: #25D366;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            transition: var(--transition);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cart-modal, .notification-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .whatsapp-modal {
+                width: 280px;
+                right: 10px;
+            }
+            
+            .whatsapp-animation {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .services-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .theme-toggle i {
+                font-size: 1.2rem;
+            }
+            
+            .whatsapp-animation {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .whatsapp-modal {
+                bottom: 75px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <div>
+                    <h1>Game<span>Zone</span> Kenya</h1>
+                    <div class="slogan">Vibe na mchezo mzuri! • Your ultimate gaming destination</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#loyalty">Loyalty</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-icon" id="searchIcon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="notification-icon" id="notificationIcon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Panel -->
+    <div class="search-panel" id="searchPanel">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" placeholder="Search for games, movies, accessories..." id="searchInput">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <button class="close-search-results" id="closeSearchResults">&times;</button>
+                <!-- Search results will appear here -->
+            </div>
+        </div>
+        <button class="close-search" id="closeSearch">&times;</button>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button class="close-notification" id="closeNotification">&times;</button>
+        </div>
+        
+        <div class="notification-tabs">
+            <button class="notification-tab active" data-tab="all">All</button>
+            <button class="notification-tab" data-tab="orders">Orders</button>
+            <button class="notification-tab" data-tab="promotions">Promotions</button>
+        </div>
+        
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will appear here -->
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Your Ultimate Gaming & Entertainment Destination</h2>
+            <p>Discover the latest PlayStation games, movies, and PC gaming experiences in Kenya. Quality products with seamless WhatsApp checkout. Join our loyalty program and earn points with every purchase!</p>
+            <a href="#products" class="btn">Shop Now</a>
+            <a href="#loyalty" class="btn btn-service">Join Loyalty Program</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose GameZone Kenya?</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3 class="feature-title">Fast Delivery</h3>
+                    <p>Same-day delivery in Nairobi, next-day delivery across Kenya</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Warranty Guarantee</h3>
+                    <p>All products come with warranty and after-sales support</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="feature-title">Expert Installation</h3>
+                    <p>Professional PC game installation and console setup services</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="feature-title">Loyalty Rewards</h3>
+                    <p>Earn points on every purchase and redeem for discounts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+            </div>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="ps5">PS5 Games</button>
+                <button class="category-btn" data-category="ps4">PS4 Games</button>
+                <button class="category-btn" data-category="movies">Movies</button>
+                <button class="category-btn" data-category="pc">PC Games</button>
+                <button class="category-btn" data-category="accessories">Accessories</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Our Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3 class="service-title">PC Game Installation</h3>
+                    <p>We install and configure PC games on your computer with all necessary updates and patches.</p>
+                    <button class="btn btn-service" style="margin-top: 15px;">Request Service</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="service-title">Console Repair</h3>
+                    <p>Professional repair services for PlayStation consoles and controllers with warranty.</p>
+                    <button class="btn btn-service" style="margin-top: 15px;">Request Service</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="service-title">Technical Support</h3>
+                    <p>24/7 technical support for all your gaming needs and troubleshooting.</p>
+                    <button class="btn btn-service" style="margin-top: 15px;">Request Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty Program -->
+    <section class="loyalty" id="loyalty">
+        <div class="container">
+            <div class="section-title">
+                <h2>Loyalty Program</h2>
+            </div>
+            
+            <div class="loyalty-container">
+                <div class="loyalty-card">
+                    <h3>Your Points Balance</h3>
+                    <div class="points" id="loyaltyPoints">1,250</div>
+                    <p>Earn more points to unlock rewards!</p>
+                    <button class="btn" style="margin-top: 20px;" id="redeemPoints">Redeem Points</button>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px;">How It Works</h3>
+                    <ul class="loyalty-benefits">
+                        <li><i class="fas fa-check-circle"></i> Earn 10 points for every KSh 100 spent</li>
+                        <li><i class="fas fa-check-circle"></i> Get 500 bonus points on your first purchase</li>
+                        <li><i class="fas fa-check-circle"></i> Refer friends and earn 200 points each</li>
+                        <li><i class="fas fa-check-circle"></i> Redeem 1000 points for KSh 500 discount</li>
+                        <li><i class="fas fa-check-circle"></i> Exclusive access to sales and new releases</li>
+                    </ul>
+                    <button class="btn btn-accent" style="margin-top: 20px;" id="joinLoyalty">Join Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Our Gallery</h2>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gaming Setup">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="PS5 Console">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gaming Accessories">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gaming Event">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="eSports">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gaming Merchandise">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Nairobi, Kenya</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+254 110 554 040</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@gamezone.co.ke</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>+254 110 554 040</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">KSh 0</span>
+        </div>
+        
+        <button class="checkout-btn" id="checkoutBtn">
+            <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+        </button>
+    </div>
+
+    <!-- WhatsApp Animation & Modal -->
+    <div class="whatsapp-animation" id="whatsappAnimation">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+    
+    <div class="whatsapp-modal" id="whatsappModal">
+        <div class="whatsapp-modal-header">
+            <h3>Contact via WhatsApp</h3>
+            <button class="whatsapp-modal-close" id="whatsappModalClose">&times;</button>
+        </div>
+        <div class="whatsapp-options">
+            <div class="whatsapp-option" id="whatsappOrder">
+                <i class="fab fa-whatsapp"></i>
+                <span>Place an Order</span>
+            </div>
+            <div class="whatsapp-option" id="whatsappService">
+                <i class="fab fa-whatsapp"></i>
+                <span>Request a Service</span>
+            </div>
+            <div class="whatsapp-option" id="whatsappInquiry">
+                <i class="fab fa-whatsapp"></i>
+                <span>General Inquiry</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GameZone Kenya</h3>
+                    <p>Your trusted partner for gaming and entertainment in Kenya. We offer the latest PlayStation games, movies, and PC gaming services.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#loyalty">Loyalty Program</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Business Hours</h3>
+                    <ul class="footer-links">
+                        <li>Monday - Friday: 9:00 AM - 8:00 PM</li>
+                        <li>Saturday: 10:00 AM - 6:00 PM</li>
+                        <li>Sunday: 12:00 PM - 5:00 PM</li>
+                        <li>Public Holidays: 11:00 AM - 4:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 GameZone Kenya. All rights reserved. | Vibe na mchezo mzuri!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                title: "God of War Ragnarök",
+                price: 4500,
+                category: "ps5",
+                image: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                badge: "New",
+                isGame: true
+            },
+            {
+                id: 2,
+                title: "Spider-Man: Miles Morales",
+                price: 4200,
+                category: "ps5",
+                image: "https://images.unsplash.com/photo-1608889476511-38b7a1538ee7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                badge: "Bestseller",
+                isGame: true
+            },
+            {
+                id: 3,
+                title: "The Last of Us Part II",
+                price: 3500,
+                category: "ps4",
+                image: "https://images.unsplash.com/photo-1591005357786-239ad90d8a5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                isGame: true
+            },
+            {
+                id: 4,
+                title: "FIFA 23",
+                price: 4000,
+                category: "ps5",
+                image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                isGame: true
+            },
+            {
+                id: 5,
+                title: "Avengers: Endgame (Blu-ray)",
+                price: 1200,
+                category: "movies",
+                image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                isGame: false
+            },
+            {
+                id: 6,
+                title: "Black Panther: Wakanda Forever",
+                price: 1500,
+                category: "movies",
+                image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                badge: "New",
+                isGame: false
+            },
+            {
+                id: 7,
+                title: "Cyberpunk 2077",
+                price: 3000,
+                category: "pc",
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                isGame: true
+            },
+            {
+                id: 8,
+                title: "Elden Ring",
+                price: 3800,
+                category: "pc",
+                image: "https://images.unsplash.com/photo-1635863138275-d9b33299680a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                badge: "Bestseller",
+                isGame: true
+            },
+            {
+                id: 9,
+                title: "DualSense Wireless Controller",
+                price: 6500,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                isGame: false
+            },
+            {
+                id: 10,
+                title: "PS5 Charging Station",
+                price: 2500,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                isGame: false
+            },
+            {
+                id: 11,
+                title: "Gaming Headset",
+                price: 3500,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1599669454699-248893623440?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                isGame: false
+            },
+            {
+                id: 12,
+                title: "Call of Duty: Modern Warfare II",
+                price: 4200,
+                category: "ps5",
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                badge: "New",
+                isGame: true
+            }
+        ];
+
+        // Notifications data
+        const notifications = [
+            {
+                id: 1,
+                type: "order",
+                title: "Order Confirmed",
+                message: "Your order #ORD-12345 has been confirmed and is being processed.",
+                time: "10 minutes ago",
+                icon: "fas fa-shopping-bag"
+            },
+            {
+                id: 2,
+                type: "promotion",
+                title: "Special Offer",
+                message: "Get 20% off on all PS5 games this weekend! Use code: PS5WEEKEND",
+                time: "2 hours ago",
+                icon: "fas fa-tag"
+            },
+            {
+                id: 3,
+                type: "order",
+                title: "Order Shipped",
+                message: "Your order #ORD-12344 has been shipped and will arrive tomorrow.",
+                time: "1 day ago",
+                icon: "fas fa-shipping-fast"
+            },
+            {
+                id: 4,
+                type: "promotion",
+                title: "New Arrival",
+                message: "God of War Ragnarök is now available! Pre-order yours today.",
+                time: "2 days ago",
+                icon: "fas fa-gamepad"
+            },
+            {
+                id: 5,
+                type: "system",
+                title: "Loyalty Points Added",
+                message: "You've earned 250 loyalty points from your recent purchase.",
+                time: "3 days ago",
+                icon: "fas fa-gem"
+            }
+        ];
+
+        // Cart functionality
+        let cart = [];
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const productsGrid = document.getElementById('productsGrid');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const cartCount = document.querySelector('.cart-count');
+        const themeToggle = document.getElementById('themeToggle');
+        const whatsappAnimation = document.getElementById('whatsappAnimation');
+        const whatsappModal = document.getElementById('whatsappModal');
+        const whatsappModalClose = document.getElementById('whatsappModalClose');
+        const whatsappOrder = document.getElementById('whatsappOrder');
+        const whatsappService = document.getElementById('whatsappService');
+        const whatsappInquiry = document.getElementById('whatsappInquiry');
+        const serviceRequestBtns = document.querySelectorAll('.btn-service');
+        const searchIcon = document.getElementById('searchIcon');
+        const searchPanel = document.getElementById('searchPanel');
+        const closeSearch = document.getElementById('closeSearch');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const closeSearchResults = document.getElementById('closeSearchResults');
+        const notificationIcon = document.getElementById('notificationIcon');
+        const notificationPanel = document.getElementById('notificationPanel');
+        const closeNotification = document.getElementById('closeNotification');
+        const notificationList = document.getElementById('notificationList');
+        const notificationTabs = document.querySelectorAll('.notification-tab');
+        const notificationCount = document.querySelector('.notification-count');
+        const loyaltyPoints = document.getElementById('loyaltyPoints');
+        const redeemPoints = document.getElementById('redeemPoints');
+        const joinLoyalty = document.getElementById('joinLoyalty');
+
+        // Loyalty data stored in localStorage
+        function getLoyaltyData() {
+            const data = localStorage.getItem('gamezoneLoyalty');
+            if (data) {
+                return JSON.parse(data);
+            } else {
+                // Default loyalty data
+                return {
+                    points: 1250,
+                    joined: false,
+                    tier: 'Bronze'
+                };
+            }
+        }
+
+        function saveLoyaltyData(data) {
+            localStorage.setItem('gamezoneLoyalty', JSON.stringify(data));
+        }
+
+        function updateLoyaltyDisplay() {
+            const loyaltyData = getLoyaltyData();
+            loyaltyPoints.textContent = loyaltyData.points.toLocaleString();
+            
+            if (loyaltyData.joined) {
+                joinLoyalty.textContent = 'Already Joined';
+                joinLoyalty.disabled = true;
+            }
+        }
+
+        function addLoyaltyPoints(points) {
+            const loyaltyData = getLoyaltyData();
+            loyaltyData.points += points;
+            saveLoyaltyData(loyaltyData);
+            updateLoyaltyDisplay();
+            
+            // Add notification for points earned
+            addNotification({
+                type: "system",
+                title: "Loyalty Points Added",
+                message: `You've earned ${points} loyalty points from your purchase!`,
+                time: "Just now",
+                icon: "fas fa-gem"
+            });
+        }
+
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Display products
+        function displayProducts(category = 'all') {
+            productsGrid.innerHTML = '';
+            
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(product => product.category === category);
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Apply gaming font only to game products
+                const titleClass = product.isGame ? 'product-title gaming-font-secondary' : 'product-title';
+                
+                productCard.innerHTML = `
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <img src="${product.image}" alt="${product.title}" class="product-img">
+                    <div class="product-info">
+                        <h3 class="${titleClass}">${product.title}</h3>
+                        <div class="product-price">KSh ${product.price.toLocaleString()}</div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to add-to-cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${product.title} added to cart!`);
+            
+            // Add notification for cart activity
+            addNotification({
+                type: "system",
+                title: "Item Added to Cart",
+                message: `${product.title} has been added to your shopping cart.`,
+                time: "Just now",
+                icon: "fas fa-cart-plus"
+            });
+        }
+
+        // Update cart display
+        function updateCart() {
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="cart-item-img">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-price">KSh ${item.price.toLocaleString()} x ${item.quantity}</div>
+                        <button class="cart-item-remove" data-id="${item.id}">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `KSh ${total.toLocaleString()}`;
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.cart-item-remove').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Remove from cart function
+        function removeFromCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            
+            // Add notification for cart activity
+            addNotification({
+                type: "system",
+                title: "Item Removed from Cart",
+                message: `${product.title} has been removed from your shopping cart.`,
+                time: "Just now",
+                icon: "fas fa-trash"
+            });
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--success);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 1200;
+                transition: transform 0.3s, opacity 0.3s;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Checkout via WhatsApp
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!');
+                return;
+            }
+            
+            let message = "Hello GameZone Kenya, I would like to order:\n\n";
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `- ${item.title} (x${item.quantity}) - KSh ${itemTotal.toLocaleString()}\n`;
+            });
+            
+            message += `\nTotal: KSh ${total.toLocaleString()}\n\nMy details:\nName: \nPhone: \nLocation: `;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/254110554040?text=${encodedMessage}`, '_blank');
+            
+            // Add loyalty points for purchase
+            const loyaltyData = getLoyaltyData();
+            if (loyaltyData.joined) {
+                const pointsEarned = Math.floor(total / 10); // 10 points per KSh 100
+                addLoyaltyPoints(pointsEarned);
+            }
+            
+            // Add notification for order
+            addNotification({
+                type: "order",
+                title: "Order Placed via WhatsApp",
+                message: `Your order with ${cart.length} items has been sent via WhatsApp.`,
+                time: "Just now",
+                icon: "fab fa-whatsapp"
+            });
+            
+            // Clear cart after checkout
+            cart = [];
+            updateCart();
+            cartModal.classList.remove('active');
+        }
+
+        // Search functionality
+        function performSearch(query) {
+            searchResults.innerHTML = '';
+            
+            if (query.length < 2) {
+                return;
+            }
+            
+            const filteredProducts = products.filter(product => 
+                product.title.toLowerCase().includes(query.toLowerCase()) ||
+                product.category.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            if (filteredProducts.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">No products found</div>';
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'search-result-item';
+                
+                // Apply gaming font only to game products in search results
+                const titleClass = product.isGame ? 'gaming-font-secondary' : '';
+                
+                resultItem.innerHTML = `
+                    <img src="${product.image}" alt="${product.title}" class="search-result-img">
+                    <div class="search-result-info">
+                        <h4 class="${titleClass}">${product.title}</h4>
+                        <div class="price">KSh ${product.price.toLocaleString()}</div>
+                        <div class="category">${product.category.toUpperCase()}</div>
+                    </div>
+                `;
+                resultItem.addEventListener('click', () => {
+                    addToCart(product.id);
+                    searchPanel.classList.remove('active');
+                });
+                searchResults.appendChild(resultItem);
+            });
+        }
+
+        // Notification functionality
+        function displayNotifications(filter = 'all') {
+            notificationList.innerHTML = '';
+            
+            const filteredNotifications = filter === 'all' 
+                ? notifications 
+                : notifications.filter(notification => notification.type === filter);
+            
+            if (filteredNotifications.length === 0) {
+                notificationList.innerHTML = '<div class="notification-item">No notifications</div>';
+                return;
+            }
+            
+            filteredNotifications.forEach(notification => {
+                const notificationItem = document.createElement('div');
+                notificationItem.className = 'notification-item';
+                notificationItem.innerHTML = `
+                    <div class="notification-icon-small">
+                        <i class="${notification.icon}"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>${notification.title}</h4>
+                        <p>${notification.message}</p>
+                        <div class="notification-time">${notification.time}</div>
+                    </div>
+                `;
+                notificationList.appendChild(notificationItem);
+            });
+        }
+
+        function addNotification(notification) {
+            notifications.unshift(notification);
+            displayNotifications();
+            updateNotificationCount();
+        }
+
+        function updateNotificationCount() {
+            const unreadCount = notifications.length;
+            notificationCount.textContent = unreadCount > 9 ? '9+' : unreadCount;
+        }
+
+        // WhatsApp Modal Functions
+        whatsappAnimation.addEventListener('click', () => {
+            whatsappModal.classList.add('active');
+        });
+
+        whatsappModalClose.addEventListener('click', () => {
+            whatsappModal.classList.remove('active');
+        });
+
+        function openWhatsApp(message) {
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/254110554040?text=${encodedMessage}`, '_blank');
+            whatsappModal.classList.remove('active');
+        }
+
+        whatsappOrder.addEventListener('click', () => {
+            openWhatsApp("Hello GameZone Kenya, I would like to place an order. Please provide more information.");
+        });
+
+        whatsappService.addEventListener('click', () => {
+            openWhatsApp("Hello GameZone Kenya, I would like to request a service. Please provide more information.");
+        });
+
+        whatsappInquiry.addEventListener('click', () => {
+            openWhatsApp("Hello GameZone Kenya, I have a general inquiry.");
+        });
+
+        // Service Request Buttons
+        serviceRequestBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.textContent === 'Request Service') {
+                    openWhatsApp("Hello GameZone Kenya, I would like to request a service. Please provide more information.");
+                }
+            });
+        });
+
+        // Search functionality
+        searchIcon.addEventListener('click', () => {
+            searchPanel.classList.add('active');
+            searchInput.focus();
+        });
+
+        closeSearch.addEventListener('click', () => {
+            searchPanel.classList.remove('active');
+        });
+
+        closeSearchResults.addEventListener('click', () => {
+            searchResults.innerHTML = '';
+            searchInput.value = '';
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            performSearch(e.target.value);
+        });
+
+        // Notification functionality
+        notificationIcon.addEventListener('click', () => {
+            notificationPanel.classList.add('active');
+        });
+
+        closeNotification.addEventListener('click', () => {
+            notificationPanel.classList.remove('active');
+        });
+
+        notificationTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                notificationTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                displayNotifications(tab.getAttribute('data-tab'));
+            });
+        });
+
+        // Loyalty functionality
+        redeemPoints.addEventListener('click', () => {
+            const loyaltyData = getLoyaltyData();
+            if (loyaltyData.points >= 1000) {
+                loyaltyData.points -= 1000;
+                saveLoyaltyData(loyaltyData);
+                updateLoyaltyDisplay();
+                showNotification('You have redeemed 1000 points for a KSh 500 discount!');
+                
+                // Add notification for points redemption
+                addNotification({
+                    type: "system",
+                    title: "Points Redeemed",
+                    message: "You've redeemed 1000 loyalty points for a KSh 500 discount.",
+                    time: "Just now",
+                    icon: "fas fa-gift"
+                });
+            } else {
+                showNotification('You need at least 1000 points to redeem a discount.');
+            }
+        });
+
+        joinLoyalty.addEventListener('click', () => {
+            const loyaltyData = getLoyaltyData();
+            if (!loyaltyData.joined) {
+                loyaltyData.joined = true;
+                loyaltyData.points += 500; // Bonus points for joining
+                saveLoyaltyData(loyaltyData);
+                updateLoyaltyDisplay();
+                showNotification('Welcome to the GameZone Kenya Loyalty Program! You received 500 bonus points.');
+                
+                // Add notification for joining
+                addNotification({
+                    type: "system",
+                    title: "Loyalty Program Joined",
+                    message: "Welcome to the GameZone Kenya Loyalty Program! You received 500 bonus points.",
+                    time: "Just now",
+                    icon: "fas fa-gem"
+                });
+            }
+        });
+
+        // Event listeners
+        cartIcon.addEventListener('click', () => {
+            cartModal.classList.add('active');
+        });
+
+        closeCart.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+
+        checkoutBtn.addEventListener('click', checkout);
+
+        // Category filtering
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                displayProducts(btn.getAttribute('data-category'));
+            });
+        });
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        // Initialize the page
+        displayProducts();
+        displayNotifications();
+        updateNotificationCount();
+        updateLoyaltyDisplay();
+    </script>
+</body>
+</html>
